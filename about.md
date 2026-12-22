@@ -11,3 +11,5 @@ topic: PLAYER 01
 可以去 [文章归档](/archive/) 搜一个关键词，或者在 [GitHub](https://github.com/jackal195) 看我的项目。
 
 首页背景来自 Wikimedia Commons 的 [Shibuya crossing at night](https://commons.wikimedia.org/wiki/File:Shibuya_crossing_at_night.jpg)，以 CC0 发布。
+
+首页雨宫莲的怪盗服立绘来自 [《女神异闻录 5 皇家版》官方角色页](https://p5r.jp/character/hero/)。© ATLUS © SEGA。本博客为个人学习记录，与官方无关联。
