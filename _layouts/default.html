@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.summary | default: 'Jackal 的个人博客，记录计算机组成、离散数学、概率论和采集卡实验。' | escape }}">
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/reading.css?v=4"><script defer src="/assets/motion.js?v=4"></script>
-<link rel="icon" href="/assets/star.svg">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/reading.css?v=5">
+<link rel="stylesheet" href="/assets/motion.css?v=5">
+<script defer src="/assets/motion.js?v=5"></script>
+<link rel="icon" href="/assets/star.svg?v=5">
 <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="订阅文章">
 </head>
 <body>
+<div class="wipe" aria-hidden="true"><i></i><b></b></div>
+<script>
+  // Set direction before first paint, without delaying the link or touching history.
+  const curtain = document.querySelector('.wipe');
+  const historyVisit = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  if (historyVisit || document.referrer.startsWith(location.origin + '/')) {
+    curtain.classList.add('on');
+    curtain.classList.toggle('reverse', historyVisit || /^\/(archive|about)\//.test(location.pathname));
+  }
+</script>
 <header><nav><a class="logo" href="/">Jackal</a><div><a href="/#notes">文章</a><a href="/roadmap/">路线</a><a href="/archive/">归档</a><a href="/about/">关于</a></div><a class="search" aria-label="搜索文章" href="/archive/#search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></a></nav></header>
 <main>{{ content }}</main>
 <footer><span>© {{ site.time | date: "%Y" }} Jackal</span><a href="https://github.com/jackal195">GitHub ↗</a><a href="/feed.xml">RSS</a></footer>

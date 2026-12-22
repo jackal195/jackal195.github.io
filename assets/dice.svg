@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 275">
 <defs><pattern id="tone" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.75" fill="#fff"/><circle cx="6.5" cy="6.5" r="1.75" fill="#fff"/></pattern></defs>
-<path fill="#0a090c" d="M0 0h500v275H0z"/>
+<path fill="#182d39" d="M0 0h500v275H0z"/>
 
 <path fill="url(#tone)" d="M0 0H438L0 145ZM500 275H128L500 158Z"/>
-<path fill="#ec0028" d="M-20 249L183 123L55 149L235 58L119 80L500 -32V35L307 115L503 79L287 191L459 145L136 295L181 217L0 279Z"/>
+<path fill="#d5c8ae" d="M-20 249L183 123L55 149L235 58L119 80L500 -32V35L307 115L503 79L287 191L459 145L136 295L181 217L0 279Z"/>
 <g transform="translate(260 132) rotate(-14)">
-<path fill="#fff" stroke="#0a090c" stroke-width="14" d="M-112 -63L11 -113L110 -60L98 63L-3 117L-111 55Z"/>
-<path fill="#ec0028" stroke="#0a090c" stroke-width="11" d="M-112 -63L-1 -12L-3 117L-111 55Z"/>
-<path fill="url(#tone)" stroke="#0a090c" stroke-width="11" d="M-1 -12L110 -60L98 63L-3 117Z"/>
-<ellipse fill="#ec0028" cx="4" cy="-62" rx="30" ry="15"/>
-<g transform="skewY(26)" fill="#0a090c">
+<path fill="#fff" stroke="#182d39" stroke-width="14" d="M-112 -63L11 -113L110 -60L98 63L-3 117L-111 55Z"/>
+<path fill="#d5c8ae" stroke="#182d39" stroke-width="11" d="M-112 -63L-1 -12L-3 117L-111 55Z"/>
+<path fill="url(#tone)" stroke="#182d39" stroke-width="11" d="M-1 -12L110 -60L98 63L-3 117Z"/>
+<ellipse fill="#d5c8ae" cx="4" cy="-62" rx="30" ry="15"/>
+<g transform="skewY(26)" fill="#182d39">
 <ellipse cx="-85" cy="13" rx="11" ry="13"/><ellipse cx="-32" cy="68" rx="11" ry="13"/><ellipse cx="-58" cy="41" rx="11" ry="13"/>
 </g>
-<g transform="skewY(-26)" fill="#0a090c">
+<g transform="skewY(-26)" fill="#182d39">
 <ellipse cx="26" cy="13" rx="12" ry="14"/><ellipse cx="74" cy="13" rx="12" ry="14"/><ellipse cx="26" cy="72" rx="12" ry="14"/><ellipse cx="74" cy="72" rx="12" ry="14"/>
 </g></g>
 <path fill="#fff" d="M78 65L82 94L122 90L83 106L74 148L70 111L38 118L69 98ZM417 159L421 189L460 185L422 201L410 240L408 206L373 211L406 193Z"/>

@@ -1,34 +1,36 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const articlePage = !!document.querySelector("article");
-  const style = document.createElement('style');
-  // Native navigation preserves anchor links, browser history and scroll restoration.
-  style.textContent = `
-    [hidden] {display:none!important}
-    :focus-visible {outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 8px #121212}
-    @media (prefers-reduced-motion:no-preference) {
-      ${articlePage ? "@view-transition { navigation:auto }" : ""}
-      html {scroll-behavior:smooth}
-      ::view-transition-group(root) {animation:none}
-      ::view-transition-old(root), ::view-transition-new(root) {
-        animation:none; mix-blend-mode:normal;
-      }
-      ::view-transition-new(root) {
-        animation:slash-reveal .36s cubic-bezier(.63,0,.18,1) both;
-      }
-      ::view-transition {pointer-events:none}
-      @keyframes slash-reveal {
-        from {clip-path:polygon(0 0,0 0,-25% 100%,0 100%)}
-        to {clip-path:polygon(0 0,125% 0,100% 100%,0 100%)}
-      }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      html {scroll-behavior:auto!important}
-      *,*::before,*::after {animation:none!important;transition:none!important}
-    }
-  `;
-  document.head.append(style);
+  const overlay = document.querySelector('.wipe');
+  const menu = [...document.querySelectorAll('nav div a')];
+  const current = menu.find(a => a.pathname === location.pathname) ||
+    (location.pathname.startsWith('/notes/') ? menu[0] : null);
+  if (current) current.setAttribute('aria-current', 'page');
 
+  // Keep browser history, modified clicks and scroll restoration native.
+  window.addEventListener('pagehide', () => overlay.classList.remove('on'));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      overlay.classList.add('on', 'reverse');
+      document.querySelector('#search')?.dispatchEvent(new Event('input'));
+    }
+  });
+  overlay.addEventListener('animationend', event => {
+    if (event.animationName === 'veil') overlay.classList.remove('on');
+  });
+  const warmed = new Set();
+  function warm(event) {
+    const link = event.target.closest('a');
+    if (!link || link.origin !== location.origin || !link.pathname.endsWith('/') ||
+        link.pathname === location.pathname || warmed.has(link.pathname) ||
+        navigator.connection?.saveData) return;
+    warmed.add(link.pathname);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.href = link.pathname;
+    document.head.append(hint);
+  }
+  document.addEventListener('pointerover', warm, {passive:true});
+  document.addEventListener('focusin', warm);
   const cards = [...document.querySelectorAll('.cards .card')];
   let effects = [];
   function reveal() {
