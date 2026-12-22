@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<section class="sky"><div class="hero">
+<div><b class="player">✦　PLAYER 01</b>
+<h1>Jackal 的存档点</h1>
+<p>把学懂的知识、做过的项目和踩过的坑，存下来。</p>
+<a class="start" href="#notes">开始阅读　▶</a></div>
+<img src="/assets/jackal.svg" alt="系红围巾的小胡狼坐在浮岛上玩掌机">
+</div></section>
+<section id="notes">
+<h2><img src="/assets/star.svg" alt="">最新存档</h2>
+<div class="filters"><button aria-pressed="true">全部</button>{% assign groups = site.posts | group_by: 'topic' %}{% for g in groups %}<button aria-pressed="false">{{ g.name | escape }}</button>{% endfor %}</div>
+<div class="cards">{% for p in site.posts %}
+<a class="card" href="{{ p.url }}" data-topic="{{ p.topic | escape }}">
+<img src="/assets/{{ p.cover | default: 'star' }}.svg" alt="">
+<div><small>{{ p.topic }}　·　{{ p.date | date: "%Y.%m.%d" }}</small>
+<h3>{{ p.title | escape }}</h3><p>{{ p.summary | escape }}</p></div></a>
+{% endfor %}</div>
+</section>
+<script>
+const buttons=document.querySelectorAll('button');
+buttons.forEach((b,i)=>b.onclick=()=>{
+buttons.forEach(t=>t.setAttribute('aria-pressed',t===b));
+document.querySelectorAll('.card').forEach(c=>c.hidden=!!i&&c.dataset.topic!==b.textContent)
+})
+</script>

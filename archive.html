@@ -1,0 +1,17 @@
+---
+layout: default
+title: 文章归档
+permalink: /archive/
+---
+<article><h1>文章归档</h1>
+<input id="search" type="search" placeholder="搜索标题、分类或正文…" aria-label="搜索标题、分类或正文">
+{% for p in site.posts %}<div class="entry"><a href="{{ p.url }}">{{ p.title | escape }}</a><br><small>{{ p.topic }}　·　{{ p.date | date: "%Y.%m.%d" }}</small><span hidden>{{ p.content | strip_html | escape }}</span></div>{% endfor %}
+<p id="empty" hidden>没有找到文章，换个关键词试试。</p></article>
+<script>
+const field=document.querySelector('input');
+if(location.hash)field.focus();
+field.oninput=()=>{
+document.querySelectorAll('.entry').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(field.value.trim().toLowerCase()));
+document.querySelector('#empty').hidden=!!document.querySelector('.entry:not([hidden])')
+};field.oninput()
+</script>

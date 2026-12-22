@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article><a href="/#notes">← 返回文章列表</a>
+<p class="meta">{{ page.topic }}{% if page.date %}　/　{{ page.date | date: "%Y.%m.%d" }}{% endif %}</p>
+<h1>{{ page.title | escape }}</h1>
+{{ content }}
+<hr>
+{% if page.previous %}<a href="{{ page.previous.url }}">上一篇 · {{ page.previous.title | escape }}</a>{% elsif page.next %}<a href="{{ page.next.url }}">下一篇 · {{ page.next.title | escape }}</a>{% endif %}
+</article>

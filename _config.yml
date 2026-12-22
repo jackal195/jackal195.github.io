@@ -1,0 +1,15 @@
+title: Jackal 的存档点
+url: https://jackal195.github.io
+timezone: Asia/Shanghai
+permalink: /notes/:title/
+future: true
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+exclude: [README.md]
