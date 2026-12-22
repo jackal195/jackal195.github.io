@@ -3,11 +3,14 @@ layout: default
 home: true
 ---
 <div class="shelf" data-panel="notes">
-<div class="head"><h2>最新笔记</h2><small>{{ site.posts.size }}　NOTES</small></div>
-{% for p in site.posts limit:4 %}
+<div class="head"><h2>精选笔记</h2><small>SELECTION</small></div>
+{% assign choices = "branch,components,covariance,symbol" | split: "," %}
+{% for slug in choices %}
+{% assign path = slug | prepend: "/notes/" | append: "/" %}
+{% assign p = site.posts | where: "url", path | first %}
 <a class="entry" style="--i:{{ forloop.index }}" href="{{ p.url }}"><small>{{ p.topic }}</small><strong>{{ p.title | escape }}</strong></a>
 {% endfor %}
-<a class="more" href="/archive/">全部文章　→</a>
+<a class="more" href="/archive/">全部文章（{{ site.posts.size }}）→</a>
 </div>
 <div class="shelf" data-panel="projects" hidden>
 <div class="head"><h2>项目手记</h2><small>02　PROJECTS</small></div>

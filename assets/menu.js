@@ -12,6 +12,13 @@
     });
   }
   update();
+  if (panels.length) links.forEach(link => link.addEventListener('click',event => {
+    if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+    event.preventDefault();
+    if(location.hash !== link.hash) history.pushState(null,'',link.hash);
+    update();
+  }));
+  addEventListener('popstate',update);
   addEventListener('hashchange',update);
   addEventListener('pageshow',update);
   const search = document.querySelector('#search');
