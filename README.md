@@ -1,30 +1,19 @@
-# [Jackal 的存档点](https://jackal195.github.io/)
+# [Jackal · 个人志](https://jackal195.github.io/)
 
-用 Jekyll 和 GitHub Pages 发布的中文博客。提交到 main 后，GitHub 自动构建。部署结果可在 [Actions](https://github.com/jackal195/jackal195.github.io/actions) 查看。
+GitHub Pages 使用 Jekyll 构建 main 分支。发布状态见 [Actions](https://github.com/jackal195/jackal195.github.io/actions)。
 
-## 发布一篇笔记
+## 新增笔记
 
-在 [新建文章](https://github.com/jackal195/jackal195.github.io/new/main/_posts) 页面填写文件名，例如 `2026-12-23-branch.md`。日期后使用唯一的英文短名，链接会是 `/notes/branch/`。
+在 [_posts](https://github.com/jackal195/jackal195.github.io/new/main/_posts) 新建文件，例如 `2026-12-23-register.md`，日期后使用唯一的英文短名。文章地址会是 `/notes/register/`。
 
 ```markdown
 ---
-title: 分支指令怎样修改 PC？
+title: 零号寄存器为什么总是零？
 topic: 计算机组成
-cover: cpu
-summary: 用一条分支指令跟踪下一地址。
+summary: 从读写两个方向检查寄存器堆。
 ---
 
-第一段写清问题。
-
-## 推导
-
-在这里写正文。
+正文从这里开始。
 ```
 
-封面可选 cpu、graph、dice、video，也可以把自制 SVG 放进 assets，把不带扩展名的文件名填到 cover。分类、搜索和订阅会随文章自动更新。
-
-## 更新路线
-
-编辑 [roadmap.md](roadmap.md)，用相对站点根目录的链接引用文章。路线是人工整理的公开摘要，不自动读取 Mentor。
-
-仓库和提交历史公开。私密草稿、个人日程和密钥应保存在仓库外。
+首页显示最新四篇，归档、同主题阅读和订阅自动更新。编辑 cpu.md、video.md 或 roadmap.md 可更新项目和阶段目标，index.html 管理栏目摘要。路线为人工整理的公开摘要，不读取个人日程。仓库及历史公开，请把草稿和凭据留在仓库外。

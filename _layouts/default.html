@@ -5,25 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.summary | default: 'Jackal 的个人博客，记录计算机组成、离散数学、概率论和采集卡实验。' | escape }}">
-<link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/assets/reading.css?v=5">
-<link rel="stylesheet" href="/assets/motion.css?v=5">
-<script defer src="/assets/motion.js?v=5"></script>
-<link rel="icon" href="/assets/star.svg?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="/assets/star.svg">
 <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="订阅文章">
+<script defer src="/assets/menu.js?v=6"></script>
 </head>
-<body>
-<div class="wipe" aria-hidden="true"><i></i><b></b></div>
-<script>
-  // Set direction before first paint, without delaying the link or touching history.
-  const curtain = document.querySelector('.wipe');
-  const historyVisit = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-  if (historyVisit || document.referrer.startsWith(location.origin + '/')) {
-    curtain.classList.add('on');
-    curtain.classList.toggle('reverse', historyVisit || /^\/(archive|about)\//.test(location.pathname));
-  }
-</script>
-<header><nav><a class="logo" href="/">Jackal</a><div><a href="/#notes">文章</a><a href="/roadmap/">路线</a><a href="/archive/">归档</a><a href="/about/">关于</a></div><a class="search" aria-label="搜索文章" href="/archive/#search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></a></nav></header>
-<main>{{ content }}</main>
-<footer><span>© {{ site.time | date: "%Y" }} Jackal</span><a href="https://github.com/jackal195">GitHub ↗</a><a href="/feed.xml">RSS</a></footer>
-</body></html>
+{% assign section = page.section | default: "notes" %}
+<body{% unless page.home %} class="reading"{% endunless %}>
+<div class="shell">
+<header><a href="/" class="brand"><span class="mark">✳</span>个人志</a><div class="tools"><a class="search" href="/archive/#search" aria-label="搜索"><svg width="20" height="20" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M14 14L21 21"/></svg>搜索</a><a href="https://github.com/jackal195" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main><div class="selector"><div class="intro"><div class="label">FIELD NOTES　/　01</div><h1><a href="/">Jackal<span>.</span></a></h1><p class="sub">学习笔记、动手实验与成长记录</p></div>
+<nav class="menu" aria-label="栏目">
+<a href="/#notes" data-section="notes" {% if section == "notes" %}aria-current="page"{% endif %}><small>01</small><strong>文章</strong><em>Notes</em><span>↗</span></a>
+<a href="/#projects" data-section="projects" {% if section == "projects" %}aria-current="page"{% endif %}><small>02</small><strong>项目</strong><em>Projects</em><span>↗</span></a>
+<a href="/#roadmap" data-section="roadmap" {% if section == "roadmap" %}aria-current="page"{% endif %}><small>03</small><strong>路线</strong><em>Roadmap</em><span>↗</span></a>
+</nav></div>
+<div class="art"><div class="poster"></div><div class="place">Shibuya<small>TOKYO　/　渋谷</small></div></div>
+{% if page.home %}
+<section id="content" aria-live="polite">{{ content }}</section>
+{% else %}
+<section id="reader">
+<div class="backline"><a href="/#{{ section }}">←　返回目录</a><small>{{ page.kicker | default: "FIELD NOTES" }}</small></div>
+<article>{{ content }}</article>
+<a class="end" href="/#{{ section }}">↑　回到目录</a>
+</section>
+{% endif %}</main>
+<footer><span>© {{ site.time | date: "%Y" }} JACKAL</span><div>{% if page.home %}<span><kbd>↑</kbd> <kbd>↓</kbd> 切换栏目</span><span><kbd>Enter</kbd> 打开首篇</span>{% else %}<span><kbd>Esc</kbd> 返回目录</span>{% endif %}<span><kbd>/</kbd> 搜索</span></div><a href="/feed.xml">RSS</a><a href="/about/">关于本站　↗</a></footer>
+</div></body></html>

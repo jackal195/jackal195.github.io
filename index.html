@@ -1,27 +1,23 @@
 ---
 layout: default
+home: true
 ---
-<section class="sky"><div class="hero">
-<div><b class="player">★　JACKAL / 01</b>
-<h1><i>Jackal</i> <strong>的存档点</strong></h1>
-<p>把学懂的知识、做过的项目和踩过的坑，存下来。</p>
-<a class="start" href="#notes">开始阅读　▶</a> <a class="plan" href="/roadmap/">学习路线 ↗</a></div>
-<img src="/assets/ren.png" alt="《女神异闻录5 皇家版》雨宫莲，怪盗服">
-</div></section>
-<section id="notes">
-<h2><img src="/assets/star.svg?v=5" alt="">最新存档<em> NOTES</em></h2>
-<div class="filters"><button aria-pressed="true">全部</button>{% assign groups = site.posts | group_by: 'topic' %}{% for g in groups %}<button aria-pressed="false">{{ g.name | escape }}</button>{% endfor %}</div>
-<div class="cards">{% for p in site.posts %}
-<a class="card" href="{{ p.url }}" data-topic="{{ p.topic | escape }}">
-<img src="/assets/{{ p.cover | default: 'star' }}.svg?v=5" alt="">
-<div><small>{{ p.topic }}　·　{{ p.date | date: "%Y.%m.%d" }}</small>
-<h3>{{ p.title | escape }}</h3><p>{{ p.summary | escape }}</p></div></a>
-{% endfor %}</div>
-</section>
-<script>
-const buttons=document.querySelectorAll('button');
-buttons.forEach((b,i)=>b.onclick=()=>{
-buttons.forEach(t=>t.setAttribute('aria-pressed',t===b));
-document.querySelectorAll('.card').forEach(c=>c.hidden=!!i&&c.dataset.topic!==b.textContent)
-})
-</script>
+<div class="shelf" data-panel="notes">
+<div class="head"><h2>最新笔记</h2><small>{{ site.posts.size }}　NOTES</small></div>
+{% for p in site.posts limit:4 %}
+<a class="entry" style="--i:{{ forloop.index }}" href="{{ p.url }}"><small>{{ p.topic }}</small><strong>{{ p.title | escape }}</strong></a>
+{% endfor %}
+<a class="more" href="/archive/">全部文章　→</a>
+</div>
+<div class="shelf" data-panel="projects" hidden>
+<div class="head"><h2>项目手记</h2><small>02　PROJECTS</small></div>
+<a class="entry" href="/projects/cpu/"><small>硬件设计　/　P3 · P4</small><strong>单周期 CPU</strong><p>从 Logisim 电路到 Verilog 实现，跟着指令检查取指和分支。</p></a>
+<a class="entry" style="--i:1" href="/projects/video/"><small>实验设计　/　TMDS</small><strong>视频采集卡</strong><p>从十位码字开始，把像素、行和连续帧分开验证。</p></a>
+</div>
+<div class="shelf" data-panel="roadmap" hidden>
+<div class="head"><h2>成长路线</h2><small>MENTOR</small></div>
+<a class="entry" href="/roadmap/#basics"><small>01　/　期末</small><strong>回到基础</strong><p>重画三门课的知识框架，用独立解题检查薄弱点。</p></a>
+<a class="entry" style="--i:1" href="/roadmap/#winter"><small>02　/　寒假</small><strong>算法与大模型</strong><p>练习 Hot 100，手写 Attention。</p></a>
+<a class="entry" style="--i:2" href="/roadmap/#next"><small>03　/　下学期</small><strong>从练习到项目</strong><p>独立完成全栈项目，探索后训练和智能体强化学习。</p></a>
+</div>
+<noscript><a href="/projects/cpu/">CPU</a> · <a href="/projects/video/">采集卡</a> · <a href="/roadmap/">路线</a></noscript>
